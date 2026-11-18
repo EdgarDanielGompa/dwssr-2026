@@ -21,22 +21,20 @@ import morgan from 'morgan';
 
 // Se importan las rutas de la aplicacion
  
-import indexRouter from '#routes/index.js';
-// eslint-disable-next-line import-x/no-rename-default
+import homeRouter from '#routes/index.js'; 
 import usersRouter from '#routes/users.js';
-//import { registerViteHelper } from './lib/vite.js';🔧
+
 //Importando la funcion de configuracion hbs
 import configureHandlebars from './lib/handlebars.js'
 //importando wiston
 import logger from './lib/winston.js';
 
 // Recreación de __dirname para ES Modules
-//const debug = createDebug('dwssr-2026:server');🔧
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 // Crea la aplicacion de express
-//debug('🔨creado back end');🔧
 logger.debug('🔨creando backend');
 const app = express();
 
@@ -61,7 +59,7 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // Configuracion de archivos estaticos
-//debug('🔨Configuración de archivos estáticos');🔧
+
 
 
 
@@ -71,7 +69,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 // Registramos las rutas
 //debug('📋 Registramos las rutas');
 logger.debug('📋Registranmos las rutas')
-app.use('/', indexRouter);
+app.use('/', homeRouter);
 app.use('/users', usersRouter);
 
 // Catch 404 and forward to error handler
