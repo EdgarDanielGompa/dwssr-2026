@@ -2,37 +2,29 @@
 import createError from 'http-errors';
 // Importa el framework express
 import express from 'express';
-// Importa modulos para manejar rutas (path)
-import { fileURLToPath } from 'node:url';
-// eslint-disable-next-line
+// Importa modulos para manejar rutas
 import path, { dirname } from 'node:path';
-
-//importando el template engine handlebars
-//import hbs from 'hbs';🔧
-
-//importando el registrador del helper
-
-// Para cookies
+// Importa modulos para manejar cookies
 import cookieParser from 'cookie-parser';
-// Registro para saber que pasa en el servidor (Morgan)
+//Importa modulos para manejar logs
 import morgan from 'morgan';
-//importaando debug
-//import createDebug from 'debug';🔧
+// Imports para crear Dirname
+import { fileURLToPath } from 'node:url';
 
-// Se importan las rutas de la aplicacion
- 
-import homeRouter from '#routes/index.js'; 
+//Importar las rutas de la aplicacion
+import { homeRouter, diagRouter } from '#routes/index.js';
 import usersRouter from '#routes/users.js';
 
 //Importando la funcion de configuracion hbs
 import configureHandlebars from './lib/handlebars.js'
+
 //importando wiston
 import logger from './lib/winston.js';
 
-// Recreación de __dirname para ES Modules
+//Importando la configuracion de HBS
 
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = dirname(__filename);
 
 // Crea la aplicacion de express
 logger.debug('🔨creando backend');
@@ -42,7 +34,8 @@ const app = express();
 configureHandlebars(app);
 
 // Configurar middlewares de la aplicacion
-app.use(morgan('dev', { 
+app.use(
+  morgan('dev', { 
   stream: { 
     write: (msg) => logger.info(msg.trim()) 
   } 
@@ -59,17 +52,17 @@ if (process.env.NODE_ENV === 'production') {
 }
 
 // Configuracion de archivos estaticos
-
-
-
-
-logger.debug('🔨Configuración de archivos estáticos')
+logger.info('🔨Creando servidor de Archivo Estáticos')
 app.use(express.static(path.join(__dirname, '..', 'public')));
 
-// Registramos las rutas
-//debug('📋 Registramos las rutas');
-logger.debug('📋Registranmos las rutas')
+
+// Registramos las rutas de la aplicacion
+logger.info('📋Registranmos las rutas')
 app.use('/', homeRouter);
+//se enruta solo si estamos en modo dev
+if (process.env.NODE_ENV !== 'production') {
+  app.use('/users', diagRouter);
+}
 app.use('/users', usersRouter);
 
 // Catch 404 and forward to error handler
@@ -86,20 +79,9 @@ app.use((err, req, res, _next) => {
     status: err.status || 500,
     stack: err.stack, 
   } :{};
-  res.status(err.status || 500);
-  res.render('error');
+//render the error page
+res.status(err.status || 500);
+res.render('error');
 });
 
-
-//ejemplo de codigo inlcanzable
-//(()=>{
-//let age=10
-
-//if (age< 10) {
-//console.log("age is less than 10")
-//}
-//return age
-//})()
-
-//module.exports = app;
 export default app;
