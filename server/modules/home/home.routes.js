@@ -1,5 +1,5 @@
 //importando modulos de exoress
-import express from 'express'
+import express from 'express';
 
 //Importando la accion que quiero enrutar
 import renderHome from './home.controller.js';
@@ -9,6 +9,7 @@ const homeRouter = express.Router();
 
 //enrutando Action Methods del controlador Home
 
-// GET "/"
-homeRouter.get('/', renderHome)
- export default homeRouter;
+// responde un get a la raiz
+homeRouter.get('/', renderHome);
+
+export default homeRouter;
