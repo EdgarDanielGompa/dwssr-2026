@@ -1,6 +1,6 @@
 import logger from '../../lib/winston.js';
 
-export function testLogs(req,res){
+export function testLogs(req, res){
   logger.error('Esto es un mensaje de ERROR - algo falló');
   logger.warn('Esto es un mensaje de WARN - algo podría estar mal');
   logger.info('Esto es un mensaje de INFO - operación exitosa');
@@ -18,14 +18,15 @@ export function testLogs(req,res){
   });
 }
 
-export function testException(req,res){
+export function testException(req, res){
   res.json({ message: 'Excepcion lanzada. Revisa logs/exceptions.log' });
     setTimeout(() => {
       throw new Error('Excepcion de prueba no capturada');
     }, 100);
 }
 
-export function testRejection(req,res){
+export function testRejection(req, res){
+  //pruebe de una excepcion
   res.json({
       message: 'Promesa rechazada, revisa arhivo logs/rejections.log',
     });

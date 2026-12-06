@@ -2,9 +2,11 @@
 import fs from 'node:fs';
 //Biblioteca de rutas
  
-import path, { dirname } from 'node:path';
+
 import { fileURLToPath } from 'node:url';//🛠️
-import createDebug from "debug";
+
+import path, { dirname } from 'node:path';
+import createDebug from 'debug';
 
 const debug = createDebug('dwssr-2026:server');
 //Creando la variable de rutas
@@ -21,14 +23,18 @@ export function viteAssets() {
   //Obtener modo de ejecucion
   const isDev = process.env.NODE_ENV !== 'production';
   //Rescatando la URL del servidor de desarrollo
-  const viteDevServer = process.env.VITE_DEV_SERVER || 'http://localhost:5173';
+  const viteDevServer = 
+  process.env.VITE_DEV_SERVER || 'http://localhost:5173';
   //Si estamos en modod de desarrollo que vamos a hacer?
   if (isDev) {
     //En desarrollo cargamos los archivos
     //del front-end directamente del servidor
     //de desarrollo de vite
-    return `        <script type="module" src="${viteDevServer}/@vite/client"></script>
-        <script type="module" src="${viteDevServer}/main.js"></script>`;
+    return `    
+    
+        <script type="module" src="${viteDevServer}/@vite/client"></script>
+        <script type="module" src="${viteDevServer}/main.js"></script>
+        `;
   }
   //En produccion leemos el manifest
   // y generamos las etiquetas finales de produccion
@@ -56,7 +62,7 @@ export function viteAssets() {
     });
   }
   //JS files
-  tags += `<script type="module" src ="/${mainEntry.file} defer"></script>`;
+  tags += `<script type="module" src ="/${mainEntry.file}" defer></script>`;
   return tags;
 }
 /*
