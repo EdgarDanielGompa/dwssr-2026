@@ -1,4 +1,4 @@
 export default function getHomeViewModel(){
-  return { title : "Awesome Title"};
+  return { title : " ProjNotes Awesome Title"};
 
 } 
