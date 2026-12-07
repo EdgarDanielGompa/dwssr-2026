@@ -1,10 +1,10 @@
 @import 'tailwindcss';
-/* Establece la fuente de las clases*/
+/* Establece la fuente de las clases */
 @source "../../server/views/**/*.hbs";
 /* Importa el plugin de DaisyUI */
 @plugin "daisyui" {
-  themes: 
-  light --default,
-  dark --prefersdark,
-  cupcake;
+  themes:
+    light --default,
+    dark --prefersdark,
+    cupcake;
 }
