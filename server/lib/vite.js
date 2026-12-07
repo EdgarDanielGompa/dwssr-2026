@@ -3,7 +3,7 @@ import fs from 'node:fs';
 //viblioteca de rutas
 
 import { fileURLToPath } from 'node:url';
-// eslint-disable-next-line
+ 
 import path, { dirname } from 'node:path';
 
 import createDebug from 'debug';
@@ -12,7 +12,7 @@ const debug = createDebug('dwssr-2026b:server');
 
 //creando variables de rutas
 const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = dirname(__filename);
 
 /**
  * Helper para handlebars que genera las etiquetas de vite
@@ -23,8 +23,7 @@ export function viteAssets() {
   //obtener modo de ejecucion
   const isDev = process.env.NODE_ENV !== 'production';
   // rescatando la url del servidor de desarooloo
-  const viteDevServer =
-  process.env.VITE_SERVER || 'https://improved-space-giggle-jjpqjw47vwxg2p66j-5173.app.github.dev';
+const viteDevServer = process.env.VITE_DEV_SERVER || 'http://localhost:5173';
   if (isDev) {
     //el desarollo cargamos los archivos del frontend directamente del servidor de desarrollo de vite
     return `

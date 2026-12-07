@@ -14,9 +14,9 @@ const { combine, timestamp, label, printf, colorize, prettyPrint } = format;
 const rootdir = path.resolve(process.cwd());
 
 //creando directorio de logd
-const logsDir = path.join(rootdir, 'logs');
-if (!fs.existsSync(logsDir)) {
-  fs.mkdirSync(logsDir, { recursive: true });
+const logDir = path.join(rootdir, 'logs');
+if (!fs.existsSync(logDir)) {
+  fs.mkdirSync(logDir, { recursive: true });
 }
 
 //definindo esquema de coloree
@@ -33,21 +33,17 @@ winston.addColors(colors);
 
 //creacion de plantillas para los formsatos
 
-// Formato de consola
+//formato de consola
 const myConsoleFormat = combine(
-  // Colores del formato
+  //coloes del formato
   colorize({ all: true }),
-
-  // Agregando etiqueta al log
+  //agregando etiqueta a log
   label({ label: '📢: ' }),
-
-  // Registro de fecha
+  //registro de feca
   timestamp({ format: 'DD-MM-YYYY HH:mm:ss' }),
-
-  // Función de impresión
+  //funcion de imprecion
   printf(
-    (info) =>
-      `${info.level} ${info.label} ${info.timestamp} ${info.message}`,
+    (info) => `${info.level} ${info.label} ${info.timestamp} ${info.message}`,
   ),
 );
 
@@ -65,7 +61,7 @@ const myFileFormat = combine(
 const options = {
   errorFile: {
     level: 'error',
-    filename: path.join(logsDir, 'logs', 'error.log'),
+    filename: path.join(logDir, 'error.log'),
     maxsize: 5242880, //5mb
     maxFiles: 2,
     format: myFileFormat,
@@ -77,7 +73,7 @@ const options = {
   },
   readableFile: {
     level: 'info',
-    filename: path.join(logsDir, 'logs', 'readable.log'),
+    filename: path.join(logDir, 'readable.log'),
     maxsize: 5242880, //5mb
     maxFiles: 2,
     format: combine(
@@ -88,7 +84,7 @@ const options = {
   },
   dailyRotateFile: {
     level: 'info',
-    filename: path.join(logsDir, 'logs', 'app-%DATE%.log'),
+    filename: path.join(logDir, 'app-%DATE%.log'),
     datePattern: 'YYYY-MM-DD-HH',
     zippedArchive: true,
     maxsize: 5242880, //5mb
@@ -105,14 +101,14 @@ const logger = winston.createLogger({
     new winston.transports.File(options.errorFile),
     new winston.transports.Console(options.console),
   ],
-  exceptionHandlers: [
+  exeptionHandlers: [
     new winston.transports.File({
-      filename: path.join(logsDir, 'exception.log'),
+      filename: path.join(logDir, 'exception.log'),
     }),
   ],
   rejectionHandlers: [
     new winston.transports.File({
-      filename: path.join(logsDir, 'rejection.log'),
+      filename: path.join(logDir, 'rejection.log'),
     }),
   ],
   exitOnError: false,

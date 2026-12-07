@@ -19,13 +19,19 @@
 			]
 		}
 	},
-    "portsAttributes": {
-        "5173": {
-            "label": "Vite Dev Server",
-            "onAutoForward": "notify",
-            "visibility": "public"
-        }
+"portsAttributes": {
+    "3000": {
+        "label": "Express Backend",
+        "onAutoForward": "notify",
+        "visibility": "public"
+    },
+    "5173": {
+        "label": "Vite Dev Server",
+        "onAutoForward": "notify",
+        "visibility": "public"
     }
+},
+"forwardPorts": [3000, 5173]
 	// Use 'forwardPorts' to make a list of ports inside the container available locally.
 	// "forwardPorts": [3000, 27017],
 

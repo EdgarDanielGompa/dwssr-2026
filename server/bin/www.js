@@ -3,7 +3,7 @@
 /**
  * Module dependencies.
  */
-
+import 'dotenv/config';
 //Importando debug
 import createDebug from 'debug';
 import http from 'node:http';
@@ -80,7 +80,7 @@ function onListening() {
   debug(`🦻💻Listening on ${bind}`);
 }
 
-server.listen(port);
+server.listen(port, '0.0.0.0');
 server.on('error', onError);
 server.on('listening', onListening);
 
