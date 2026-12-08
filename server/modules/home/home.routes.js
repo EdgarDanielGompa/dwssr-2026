@@ -2,14 +2,17 @@
 import express from 'express';
 
 //Importando la accion que quiero enrutar
-import renderHome from './home.controller.js';
+import { renderHome, about} from './home.controller.js';
 
 //Creando un enrutador de express
 const homeRouter = express.Router();
-
-//enrutando Action Methods del controlador Home
-
-// responde un get a la raiz
-homeRouter.get('/', renderHome);
+// Enrutamos
+// GET '/'
+// GET '/home'
+// GET '/index'
+//reponde aun get de la raiz
+homeRouter.get(['/', '/home', '/index'], renderHome);
+// GET '/about' - Muestra la página de información
+homeRouter.get('/about', about);
 
 export default homeRouter;

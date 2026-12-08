@@ -29,7 +29,7 @@ const viteDevServer = process.env.VITE_DEV_SERVER || 'http://localhost:5173';
     return `
         
         <script type="module" src="${viteDevServer}/@vite/client"></script>
-        <link rel="stylesheet" href="${viteDevServer}/styles/main.css">
+        
         <script type="module" src="${viteDevServer}/main.js"></script>
         `;
   }
